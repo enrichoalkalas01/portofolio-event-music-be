@@ -1,5 +1,5 @@
 # portofolio-event-music-be
-# Pipeline: deployPipeline (chart generic-app). All config lives here; no Vault.
+# Pipeline: deployPipelineVaultEso (chart generic-app-vault). Env from Vault via ESO.
 # Public URL: https://endlessapp.my.id/server-api/portofolio-event-music-be/
 # (ingress strips the prefix, so the app still serves /health and /api/v1/*).
 
@@ -72,49 +72,16 @@ autoscaling:
     targetCPUUtilizationPercentage: 80
     targetMemoryUtilizationPercentage: 80
 
-env:
-    - name: NODE_ENV
-      value: "production"
-    - name: PORT
-      value: "5800"
-    - name: HOST
-      value: "0.0.0.0"
-    - name: APP_BASE_URL
-      value: "https://endlessapp.my.id/server-api/portofolio-event-music-be"
-    - name: CORS_ORIGINS
-      value: "https://endlessapp.my.id,https://www.endlessapp.my.id"
+# All env sourced from Vault (endless-creative-corps/portofolio-event-music-be) via ESO.
+env: []
 
-    - name: MONGO_DB_URI
-      value: "mongodb://root:MongoR00t!Pass2026@192.168.20.11:30717/portofolio_event_music_dev?authSource=admin"
-    - name: SECRET_KEY
-      value: "S3cr3tsN0Rump1!!!"
-
-    - name: MINIO_ENDPOINT
-      value: "192.168.20.16"
-    - name: MINIO_PORT
-      value: "31900"
-    - name: MINIO_USE_SSL
-      value: "false"
-    - name: MINIO_ACCESS_KEY
-      value: "minioadmin"
-    - name: MINIO_SECRET_KEY
-      value: "M1n10AdminPass!"
-    - name: MINIO_DEFAULT_BUCKET
-      value: "portofolio-event-music"
-
-    # Midtrans sandbox. Set MIDTRANS_IS_PRODUCTION=true + live keys to go live.
-    - name: MIDTRANS_IS_PRODUCTION
-      value: "false"
-    - name: MIDTRANS_MERCHANT_ID
-      value: "G662361665"
-    - name: MIDTRANS_CLIENT_KEY
-      value: "SB-Mid-client-aOcgOhxD7Or8nkcF"
-    - name: MIDTRANS_SERVER_KEY
-      value: "SB-Mid-server-7OOJtkV08r6KUnMJq3CsdugS"
-    - name: MIDTRANS_CALLBACK_URL
-      value: "https://endlessapp.my.id/server-api/portofolio-event-music-be/api/v1"
-    - name: MIDTRANS_CALLBACK_URL_DONE
-      value: "https://endlessapp.my.id"
+vaultRuntime:
+    enabled: true
+    path: portofolio-event-music-be
+    dataFrom: true
+    storeName: vault-backend-endless
+    storeKind: ClusterSecretStore
+    refreshInterval: 1m
 
 envFrom: []
 volumeMounts: []
