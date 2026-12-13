@@ -14,7 +14,7 @@ service:
     type: NodePort
     port: 5800
     targetPort: 5800
-    nodePort: 31182 # OVERRIDDEN by the pipeline (param servicePort)
+    nodePort: 30801 # OVERRIDDEN by the pipeline (param servicePort)
 ingress:
     enabled: false
 probe:
